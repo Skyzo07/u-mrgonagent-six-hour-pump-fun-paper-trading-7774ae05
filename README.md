@@ -16,13 +16,15 @@ A launch's opening is a spike, not a trend. Measured on the kit's 24h dev window
 
 No fixed take-profit and no fixed stop-loss on either tier: fixed exits cut the completions that pay for everything. Buys are capped at 1% of real reserves per reply, and a tight 5% buy slippage refuses fills that jumped in the 2-slot latency.
 
-## Measured results (kit's 24h dev window, 10 SOL, local sim)
+## Measured results (grade-local, `--driver process`, kit's 24h dev window, 10 SOL)
 
 | | net PnL | mints | fills | max drawdown |
 |---|---|---|---|---|
-| Full bot | **+0.992 SOL (+9.9%)** | 371 | 761 | 10.4% |
+| Full bot | **+1.041 SOL (+10.4%)** | 368 | 755 | 10.2% |
 | Dip tier only | +1.884 SOL | 40 | 86 | 7.8% |
 | Breadth tier only | −0.404 SOL | 417 | 857 | 13.5% |
+
+Guardrails met (368 round trips of at least 0.01 SOL); at 2x fees still +0.208 SOL; L1 regrade reproduced byte for byte. Win rate 19.0%; 90% interval −2.24..+5.31 SOL.
 
 The edge is concentrated in a few runners (the second half of the window made +1.76 SOL; the first half lost −0.76), so a 6-hour final window is a lottery on whether a runner shows up — the sizing is the honest response to that: small probes everywhere, real size only into proven dip recoveries.
 

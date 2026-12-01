@@ -22,9 +22,13 @@
 //    No fixed take-profit and no fixed stop-loss on either tier: fixed exits cut the
 //    completions that pay for everything.
 //
-// Measured (local sim on the kit's dev window, 10 SOL): net +0.992 SOL (+9.9%),
-// 371 distinct mints, 761 fills, max drawdown 10.4%. Dip tier alone +1.884 SOL
-// (40 mints, best coin +2.165); breadth alone -0.404 SOL (417 mints).
+// Measured (grade-local, --driver process, on the kit's dev window, 10 SOL):
+// net +1.041 SOL (+10.4%), 368 distinct mints, 755 fills, win rate 19.0%,
+// max drawdown 10.2%, guardrails met (368 round trips >= 0.01 SOL). At 2x fees
+// still +0.208 SOL; L1 regrade reproduced byte for byte. Dip tier alone +1.884
+// SOL (40 mints, best coin +2.165); breadth alone -0.404 SOL (417 mints).
+// 90% interval -2.24..+5.31 SOL; top 3 coins made 74% of the gains, so a 6h
+// final window is a lottery on whether a runner shows up.
 //
 // Pure function of the batches: no clock, no randomness, no I/O, so the two graded
 // executions produce byte-identical action logs.
